@@ -1,0 +1,534 @@
+/* VozVioleta · Minimalista en tonos morados · Ximena Sarai De la Torre Rivera */
+:root {
+    --bg: #faf7ff;
+    --surface: #ffffff;
+    --lilac-50: #f5f0ff;
+    --lilac-100: #ede5ff;
+    --lilac-200: #ddd0ff;
+    --lilac-300: #c4b0fa;
+    --purple-500: #7c3aed;
+    --purple-600: #6d28d9;
+    --purple-700: #5b21b6;
+    --purple-900: #2e1065;
+    --ink: #3b245e;
+    --muted: #655185;
+    --border: #e5dbff;
+    --radius: 12px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.vv-wrap {
+    width: min(820px, 92%);
+    margin: 0 auto;
+}
+
+/* Honeypot invisible */
+.vv-hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+/* CABECERA */
+.vv-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250, 247, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+}
+
+.vv-header-row {
+    min-height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 10px 0;
+}
+
+.vv-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--purple-900);
+    letter-spacing: -0.02em;
+}
+
+.vv-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--purple-500);
+    box-shadow: 0 0 0 4px var(--lilac-100);
+}
+
+.vv-nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.vv-nav a {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--muted);
+    transition: color 0.15s;
+}
+
+.vv-nav a:hover,
+.vv-nav a.activo {
+    color: var(--purple-600);
+    font-weight: 600;
+}
+
+.vv-nav-btn {
+    padding: 7px 15px;
+    border-radius: 999px;
+    background: var(--purple-600);
+    color: #ffffff !important;
+    font-weight: 600 !important;
+}
+
+.vv-nav-btn:hover {
+    background: var(--purple-700);
+}
+
+/* ETIQUETAS Y BOTONES */
+.vv-chip {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--purple-700);
+    background: var(--lilac-100);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+}
+
+.vv-chip-light {
+    background: rgba(255, 255, 255, 0.16);
+    color: var(--lilac-100);
+}
+
+.vv-label {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--purple-500);
+    margin-bottom: 8px;
+}
+
+.vv-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.vv-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 22px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background 0.16s, border-color 0.16s, color 0.16s;
+}
+
+.vv-btn-primary {
+    background: var(--purple-600);
+    color: #ffffff;
+}
+
+.vv-btn-primary:hover {
+    background: var(--purple-900);
+}
+
+.vv-btn-soft {
+    background: var(--surface);
+    border-color: var(--lilac-200);
+    color: var(--purple-700);
+}
+
+.vv-btn-soft:hover {
+    background: var(--lilac-50);
+    border-color: var(--lilac-300);
+}
+
+.vv-btn-white {
+    background: #ffffff;
+    color: var(--purple-900);
+}
+
+.vv-btn-white:hover {
+    background: var(--lilac-100);
+}
+
+.vv-btn-full {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* PORTADA */
+.vv-hero {
+    padding: 56px 0 42px;
+    border-bottom: 1px solid var(--border);
+}
+
+.vv-hero h1 {
+    font-size: clamp(1.9rem, 3.8vw, 2.65rem);
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    color: var(--purple-900);
+    max-width: 19ch;
+    margin-bottom: 14px;
+}
+
+.vv-hero p {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 58ch;
+    margin-bottom: 24px;
+}
+
+/* SECCIONES */
+.vv-section {
+    padding: 44px 0;
+    border-bottom: 1px solid var(--border);
+    scroll-margin-top: 72px;
+}
+
+.vv-section h2 {
+    font-size: 1.48rem;
+    letter-spacing: -0.02em;
+    color: var(--purple-900);
+    margin-bottom: 12px;
+}
+
+.vv-section > p {
+    color: var(--muted);
+    max-width: 66ch;
+}
+
+.vv-callout {
+    margin-top: 18px;
+    background: var(--lilac-50);
+    border: 1px solid var(--lilac-200);
+    border-left: 4px solid var(--purple-500);
+    border-radius: 10px;
+    padding: 15px 18px;
+    font-size: 0.94rem;
+    color: var(--ink);
+}
+
+/* TARJETAS DE TIPOS */
+.vv-grid-2 {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.vv-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+}
+
+.vv-card h3 {
+    font-size: 1.05rem;
+    color: var(--purple-700);
+    margin-bottom: 6px;
+}
+
+.vv-card p {
+    font-size: 0.92rem;
+    color: var(--muted);
+}
+
+/* PASOS */
+.vv-steps {
+    list-style: none;
+    margin-top: 18px;
+    display: grid;
+    gap: 12px;
+}
+
+.vv-steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    font-size: 0.94rem;
+    color: var(--muted);
+}
+
+.vv-steps strong {
+    color: var(--purple-900);
+}
+
+.vv-step-num {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--lilac-100);
+    color: var(--purple-700);
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: inline-grid;
+    place-items: center;
+    margin-top: 2px;
+}
+
+/* BANNER FINAL */
+.vv-cta {
+    margin: 42px 0 54px;
+    background: linear-gradient(135deg, var(--purple-700), var(--purple-900));
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.vv-cta h2 {
+    font-size: 1.42rem;
+    margin-bottom: 6px;
+}
+
+.vv-cta p {
+    font-size: 0.93rem;
+    color: var(--lilac-200);
+    max-width: 48ch;
+}
+
+/* ENCUESTA */
+.vv-survey-wrap {
+    max-width: 680px;
+    padding: 40px 0 60px;
+}
+
+.vv-survey-head {
+    margin-bottom: 24px;
+}
+
+.vv-survey-head h1 {
+    font-size: 1.9rem;
+    color: var(--purple-900);
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+}
+
+.vv-survey-head p {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.vv-form {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+}
+
+.vv-q {
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--lilac-100);
+}
+
+.vv-q-last {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.vv-q-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--purple-900);
+    margin-bottom: 12px;
+}
+
+.vv-q-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--lilac-100);
+    color: var(--purple-700);
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.vv-opts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+}
+
+.vv-opt {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 13px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    font-size: 0.9rem;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.vv-opt:hover {
+    border-color: var(--lilac-300);
+}
+
+.vv-opt input[type="radio"] {
+    accent-color: var(--purple-600);
+}
+
+.vv-opt:has(input:checked) {
+    border-color: var(--purple-500);
+    background: var(--lilac-100);
+    color: var(--purple-900);
+    font-weight: 600;
+}
+
+.vv-textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    font-family: inherit;
+    font-size: 0.92rem;
+    color: var(--ink);
+}
+
+.vv-textarea:focus {
+    outline: none;
+    border-color: var(--purple-500);
+    background: var(--surface);
+}
+
+.vv-limit-note {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+/* ALERTAS */
+.vv-alert {
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+
+.vv-alert-ok {
+    background: var(--lilac-100);
+    color: var(--purple-900);
+    border: 1px solid var(--lilac-300);
+}
+
+.vv-alert-err {
+    background: #fdf2f8;
+    color: #831843;
+    border: 1px solid #fbcfe8;
+}
+
+.vv-back {
+    margin-top: 8px;
+}
+
+.vv-back a {
+    font-weight: 700;
+    color: var(--purple-700);
+    text-decoration: underline;
+}
+
+/* PIE */
+.vv-footer {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    padding: 24px 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.vv-footer strong {
+    color: var(--purple-900);
+}
+
+.vv-footer-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 680px) {
+    .vv-grid-2,
+    .vv-opts {
+        grid-template-columns: 1fr;
+    }
+
+    .vv-form,
+    .vv-cta {
+        padding: 22px;
+    }
+}
